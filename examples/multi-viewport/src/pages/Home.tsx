@@ -7,8 +7,7 @@ export function Home() {
 				<div className="container">
 					<h1>Visual Regression Testing Made Simple</h1>
 					<p>
-						Catch visual bugs before they reach production. Pixelguard
-						automatically captures screenshots across multiple viewports and
+						Catch visual bugs before they reach production. Pixelguard automatically captures screenshots across multiple viewports and
 						compares them against your baseline.
 					</p>
 					<div className="hero-buttons">
@@ -26,25 +25,17 @@ export function Home() {
 				<div className="feature-card">
 					<div className="feature-icon">📱</div>
 					<h3>Multi-Viewport Testing</h3>
-					<p>
-						Test your UI across desktop, tablet, and mobile viewports in a
-						single command.
-					</p>
+					<p>Test your UI across desktop, tablet, and mobile viewports in a single command.</p>
 				</div>
 				<div className="feature-card">
 					<div className="feature-icon">⚡</div>
 					<h3>Lightning Fast</h3>
-					<p>
-						Written in Rust for maximum performance. Parallel screenshot
-						capture.
-					</p>
+					<p>Written in Rust for maximum performance. Parallel screenshot capture.</p>
 				</div>
 				<div className="feature-card">
 					<div className="feature-icon">🔧</div>
 					<h3>Zero Config</h3>
-					<p>
-						Auto-detects your project type and configures itself automatically.
-					</p>
+					<p>Auto-detects your project type and configures itself automatically.</p>
 				</div>
 			</section>
 		</main>
