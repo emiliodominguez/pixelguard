@@ -1,7 +1,7 @@
 {
-	"pixelguard-aarch64-apple-darwin": "ae32a6ed75cb8d7addd1dc06c33dd727b078b659ea3531c13a4f50e530f34c57",
-	"pixelguard-aarch64-unknown-linux-gnu": "7083591ec576748970c1a77353089a8f5991f60ee58f6c6a3ceeb51a65f75e37",
-	"pixelguard-x86_64-apple-darwin": "040c8530f824547beb9828b3e54380a2498beecc628364fb184cec72641dc3c6",
-	"pixelguard-x86_64-pc-windows-msvc.exe": "d4f3258bb253d8a37ae69f018511c898e46df63f50de9bd50d5c999c7caa7c0d",
-	"pixelguard-x86_64-unknown-linux-gnu": "0bed21f062ae6d1f350e2c3d9582b2a8283f3f5e3f70d007bd20a33c72cbc12f"
+	"pixelguard-aarch64-apple-darwin": "0c93b52e7993bb8d467bcdd4304f373471a933bed477d908056a067a2cdd8673",
+	"pixelguard-aarch64-unknown-linux-gnu": "bb5b25bad7f21cdc2d249bfdb91ff60b03fb7f93c1224a2c37b876ce42aa56f3",
+	"pixelguard-x86_64-apple-darwin": "9b2b59a4e0964f8610d8e1fb1daad4f362662de6edfb7e190f27d6fdad359510",
+	"pixelguard-x86_64-pc-windows-msvc.exe": "9c8ab6dd0e491d63453140acd000e33601634296f54f39ce0a233a34e6fc7c72",
+	"pixelguard-x86_64-unknown-linux-gnu": "809c3b62d5c85772ae075b0471c685e66813da00ed4cc805de694634b1f3263d"
 }
