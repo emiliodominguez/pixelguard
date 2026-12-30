@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Pixelguard Release Script
-# Usage: ./scripts/release.sh <version> [--local]
+# Usage: ./scripts/release.sh <version> [--local] [--skip-npm]
 # Example: ./scripts/release.sh 0.2.1 --local
 #
 # Flow:
@@ -14,7 +14,7 @@ set -euo pipefail
 #        existing release and leaves its assets alone
 #   3. Turn SHA256SUMS into npm/pixelguard/checksums.json, which the wrapper
 #      uses to verify the downloaded binary, and commit it
-#   4. Publish the npm packages (npm asks for your OTP)
+#   4. Publish the npm packages (npm asks for your OTP), unless --skip-npm is given
 #
 # Tags and releases are never force-pushed or recreated, and their assets are
 # never replaced: the checksums on npm pin the exact bytes. Fix problems by
@@ -24,9 +24,17 @@ set -euo pipefail
 # - gh CLI installed and authenticated
 # - npm logged in (npm login)
 
-VERSION=${1:?"Usage: ./scripts/release.sh <version> [--local]"}
+VERSION=${1:?"Usage: ./scripts/release.sh <version> [--local] [--skip-npm]"}
+shift
 LOCAL_BUILD=false
-[ "${2:-}" = "--local" ] && LOCAL_BUILD=true
+SKIP_NPM=false
+for option in "$@"; do
+    case "$option" in
+        --local) LOCAL_BUILD=true ;;
+        --skip-npm) SKIP_NPM=true ;;
+        *) echo "Unknown option: $option" >&2; exit 1 ;;
+    esac
+done
 TAG="v$VERSION"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(dirname "$SCRIPT_DIR")"
@@ -126,6 +134,11 @@ git add npm/pixelguard/checksums.json
 git commit -m "chore(npm): add $TAG binary checksums"
 git push origin main
 echo -e "${GREEN}✅ checksums.json generated and committed${NC}"
+
+if [ "$SKIP_NPM" = true ]; then
+    echo -e "${GREEN}✅ $TAG is ready; npm packages not published (--skip-npm)${NC}"
+    exit 0
+fi
 
 step "Publish to npm"
 (cd npm/plugin-types && npm run build && npm publish --access public)
